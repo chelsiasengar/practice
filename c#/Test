@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+
+namespace TaskPlannerApp
+{
+    // Base class to demonstrate simple inheritance
+    public class PlannerItem
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+    }
+
+    // Project entity linked to multiple tasks
+    public class Project : PlannerItem
+    {
+        public string Description { get; set; }
+    }
+
+    // Task entity linked to a specific project
+    public class TaskItem : PlannerItem
+    {
+        public string Status { get; set; }
+        public int ProjectId { get; set; } 
+    }
+
+    class Program
+    {
+        // Lists to keep records in memory
+        static List<Project> projects = new List<Project>();
+        static List<TaskItem> tasks = new List<TaskItem>();
+        
+        static int nextProjectId = 1;
+        static int nextTaskId = 1;
+
+        static void Main(string[] args)
+        {
+            while (true)
+            {
+                Console.WriteLine("\n=== TASK PLANNER MENU ===");
+                Console.WriteLine("1. Add Project");
+                Console.WriteLine("2. Show All Projects & Tasks");
+                Console.WriteLine("3. Edit Project");
+                Console.WriteLine("4. Delete Project");
+                Console.WriteLine("5. Add Task to Project");
+                Console.WriteLine("6. Exit");
+                Console.Write("Select an option: ");
+
+                string choice = Console.ReadLine();
+
+                // Simple try-catch block for exception handling
+                try
+                {
+                    if (choice == "1") AddProject();
+                    else if (choice == "2") ShowAll();
+                    else if (choice == "3") EditProject();
+                    else if (choice == "4") DeleteProject();
+                    else if (choice == "5") AddTask();
+                    else if (choice == "6") break;
+                    else Console.WriteLine("Invalid option. Please try again.");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"An error occurred: {ex.Message}");
+                }
+            }
+        }
+
+        static void AddProject()
+        {
+            Console.Write("Enter Project Name: ");
+            string name = Console.ReadLine();
+            Console.Write("Enter Description: ");
+            string desc = Console.ReadLine();
+
+            Project newProj = new Project
+            {
+                Id = nextProjectId++,
+                Name = name,
+                Description = desc
+            };
+
+            projects.Add(newProj);
+            Console.WriteLine("Project added successfully!");
+        }
+
+        static void ShowAll()
+        {
+            if (projects.Count == 0)
+            {
+                Console.WriteLine("No projects found.");
+                return;
+            }
+
+            foreach (var p in projects)
+            {
+                Console.WriteLine($"\n[Project ID: {p.Id}] {p.Name} - {p.Description}");
+                Console.WriteLine("  Associated Tasks:");
+                
+                // Find tasks belonging to this project
+                var projectTasks = tasks.FindAll(t => t.ProjectId == p.Id);
+                if (projectTasks.Count == 0)
+                {
+                    Console.WriteLine("    (No tasks found)");
+                }
+                foreach (var t in projectTasks)
+                {
+                    Console.WriteLine($"    -> [Task ID: {t.Id}] {t.Name} [Status: {t.Status}]");
+                }
+            }
+        }
+
+        static void EditProject()
+        {
+            Console.Write("Enter Project ID to edit: ");
+            if (int.TryParse(Console.ReadLine(), out int id))
+            {
+                Project p = projects.Find(proj => proj.Id == id);
+                if (p != null)
+                {
+                    Console.Write("Enter new Name (leave blank to keep current): ");
+                    string inputName = Console.ReadLine();
+                    if (!string.IsNullOrEmpty(inputName)) p.Name = inputName;
+
+                    Console.Write("Enter new Description (leave blank to keep current): ");
+                    string inputDesc = Console.ReadLine();
+                    if (!string.IsNullOrEmpty(inputDesc)) p.Description = inputDesc;
+
+                    Console.WriteLine("Project updated.");
+                }
+                else
+                {
+                    Console.WriteLine("Project ID not found.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Invalid format for ID.");
+            }
+        }
+
+        static void DeleteProject()
+        {
+            Console.Write("Enter Project ID to delete: ");
+            if (int.TryParse(Console.ReadLine(), out int id))
+            {
+                Project p = projects.Find(proj => proj.Id == id);
+                if (p != null)
+                {
+                    projects.Remove(p);
+                    // Remove tasks linked to this project
+                    tasks.RemoveAll(t => t.ProjectId == id);
+                    Console.WriteLine("Project and its linked tasks removed.");
+                }
+                else
+                {
+                    Console.WriteLine("Project ID not found.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Invalid format for ID.");
+            }
+        }
+
+        static void AddTask()
+        {
+            Console.Write("Enter Project ID to add this task to: ");
+            if (int.TryParse(Console.ReadLine(), out int projId))
+            {
+                Project p = projects.Find(proj => proj.Id == projId);
+                if (p != null)
+                {
+                    Console.Write("Enter Task Name: ");
+                    string name = Console.ReadLine();
+                    Console.Write("Enter Task Status (e.g., Todo, Done): ");
+                    string status = Console.ReadLine();
+
+                    TaskItem newTask = new TaskItem
+                    {
+                        Id = nextTaskId++,
+                        Name = name,
+                        Status = status,
+                        ProjectId = projId
+                    };
+
+                    tasks.Add(newTask);
+                    Console.WriteLine("Task successfully linked to project!");
+                }
+                else
+                {
+                    Console.WriteLine("Project ID not found.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Invalid format for ID.");
+            }
+        }
+    }
+}
