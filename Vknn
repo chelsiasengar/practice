@@ -1,0 +1,57 @@
+@page "/calculator"
+
+<h3>Simple Calculator</h3>
+
+<input type="number" @bind="num1" placeholder="First number" />
+<br /><br />
+<input type="number" @bind="num2" placeholder="Second number" />
+<br /><br />
+
+<button @onclick="Add">+</button>
+<button @onclick="Subtract">-</button>
+<button @onclick="Multiply">*</button>
+<button @onclick="Divide">/</button>
+
+<h3>Result: @result</h3>
+
+@code {
+    private double num1 = 0;
+    private double num2 = 0;
+    private double result = 0;
+
+    private void Add()
+    {
+        result = num1 + num2;
+    }
+
+    private void Subtract()
+    {
+        result = num1 - num2;
+    }
+
+    private void Multiply()
+    {
+        result = num1 * num2;
+    }
+
+    private void Divide()
+    {
+        if (num2 != 0)
+        {
+            result = num1 / num2;
+        }
+        else
+        {
+            result = 0;
+        }
+    }
+}
+
+
+
+
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="calculator">
+        <span class="bi bi-plus-square-nav-menu" aria-hidden="true"></span> Calculator
+    </NavLink>
+</div>
