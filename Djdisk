@@ -1,0 +1,54 @@
+@page "/calculator"
+
+<h3>Simple Calculator</h3>
+
+<!-- Text boxes side-by-side with padding -->
+<div style="margin-bottom: 15px;">
+    <input type="number" @bind="num1" placeholder="First number" style="padding: 6px; font-size: 1rem; margin-right: 10px;" />
+    <input type="number" @bind="num2" placeholder="Second number" style="padding: 6px; font-size: 1rem;" />
+</div>
+
+<!-- Operator Actions -->
+<div style="margin-bottom: 20px;">
+    <button @onclick="Add" style="padding: 8px 16px; margin-right: 5px; font-size: 1.1rem; cursor: pointer;">+</button>
+    <button @onclick="Subtract" style="padding: 8px 16px; margin-right: 5px; font-size: 1.1rem; cursor: pointer;">-</button>
+    <button @onclick="Multiply" style="padding: 8px 16px; margin-right: 5px; font-size: 1.1rem; cursor: pointer;">*</button>
+    <button @onclick="Divide" style="padding: 8px 16px; font-size: 1.1rem; cursor: pointer;">/</button>
+</div>
+
+<!-- Clean Output Display -->
+<h3>Result: @result</h3>
+
+@code {
+    // Upgraded types from 'int' to 'double' so decimals work perfectly
+    private double num1 = 0;
+    private double num2 = 0;
+    private double result = 0;
+
+    private void Add()
+    {
+        result = num1 + num2;
+    }
+
+    private void Subtract()
+    {
+        result = num1 - num2;
+    }
+
+    private void Multiply()
+    {
+        result = num1 * num2;
+    }
+
+    private void Divide()
+    {
+        if (num2 != 0)
+        {
+            result = num1 / num2;
+        }
+        else
+        {
+            result = 0; 
+        }
+    }
+}
