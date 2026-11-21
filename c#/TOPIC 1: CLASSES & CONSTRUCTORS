@@ -1,0 +1,111 @@
+
+====program.cs=======
+
+using System;
+
+namespace TaskPlanner
+{
+    class Program
+    {
+        static void Main()
+        {
+            TaskItem t1 = new TaskItem(1, "Study c# classes");
+            t1.Print();
+
+            Console.ReadLine();
+        }
+    }
+}
+
+=======TaskItem.cs======
+
+using System;
+namespace TaskPlanner
+{
+	public class TaskItem
+	{
+		public int Id;
+		public String Title;
+		public bool Isdone;
+
+		public TaskItem(int id,string title)
+		{
+			Id = id;
+			Title = title;
+			Isdone = false;
+
+		}
+
+		public void Print()
+		{
+            Console.WriteLine($"#{Id}: {Title} | Done: {Isdone}");
+
+        }
+
+    }
+}
+
+
+
+
+```
+TOPIC 1: CLASSES & CONSTRUCTORS
+
+KEY IDEAS
+- Class: The blueprint (e.g., TaskItem).
+- Object: One real item created from the blueprint using new (e.g., t1).
+- Constructor: Special method that sets starting values when new is called. Has the exact same name as the class and no return type.
+
+
+EXAM Q&A
+
+Q: What is the difference between TaskItem (the class) and t1 (the object)?
+A: TaskItem is the template; t1 is an actual record in memory made from it.
+
+Q: How do you know public TaskItem(...) is a constructor?
+A: It has the exact same name as the class and no return type (void is not allowed).
+
+Q: What if we add void to the constructor (public void TaskItem(...))?
+A: It becomes a normal method, so new TaskItem(1, "...") causes a compile-time error.
+
+Q: What if we delete the constructor?
+A: new TaskItem(1, "...") fails to compile because we can no longer pass arguments inside (...).
+
+Q: What if we write id = Id; instead of Id = id;?
+A: It copies 0 into the temporary parameter and leaves the object's Id stuck at 0.
+
+Q: What if we remove static from Main()?
+A: Compile-time error. C# needs static to start Main() without creating a Program object first.
+
+Q: What if we remove Console.ReadLine(); at the end?
+A: The console window closes immediately before we can read the output.
+
+
+CHEAT SHEET
+
+class
+- Meaning: Blueprint for objects
+- If removed/changed: Cannot create custom record types
+
+new
+- Meaning: Creates object in memory
+- If removed/changed: Variable stays null and crashes
+
+Constructor
+- Meaning: Runs on new to set values
+- If removed/changed: Adding void breaks new Class(...)
+
+void
+- Meaning: Method returns nothing
+- If removed/changed: Never use on a constructor
+
+namespace
+- Meaning: Groups project files together
+- If removed/changed: Mismatched names hide classes from each other
+
+$"...{Id}..."
+- Meaning: Inserts variables into text
+- If removed/changed: Without $, prints literal {Id}
+
+```
+
