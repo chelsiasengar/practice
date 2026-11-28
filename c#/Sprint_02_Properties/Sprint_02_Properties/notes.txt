@@ -1,0 +1,52 @@
+﻿
+TOPIC 2: ACCESS MODIFIERS & PROPERTIES
+
+KEY IDEAS
+- Encapsulation: Hiding internal data with private fields and controlling access through public properties or methods.
+- Auto-Implemented Property: public int Id { get; private set; } creates a hidden backing field automatically. Anyone can read Id, but only methods inside TaskItem can change it.
+- Full Property: Uses a private backing field (_title) plus custom get and set blocks so we can validate incoming data using the value keyword.
+
+
+EXAM Q&A
+
+Q: Why do we use properties instead of public fields in C#?
+A: Properties protect data integrity (encapsulation). We can add validation inside set or make set private so outside code cannot corrupt values.
+
+Q: What is the "value" keyword inside a property's set block?
+A: value automatically holds whatever data the caller is trying to assign (for example, in t1.Title = "Study", value is "Study").
+
+Q: What happens if we write t1.Id = 99; in Main() when Id has { get; private set; }?
+A: Compile-time error: "The property or indexer 'TaskItem.Id' cannot be used in this context because the set accessor is inaccessible."
+
+Q: What happens if you remove "set;" completely (public int Id { get; })?
+A: It becomes a read-only property that can ONLY be assigned inside the constructor (or at declaration), not even inside other methods of the same class.
+
+Q: Why did we write Title = title; inside the constructor instead of _title = title;?
+A: Assigning to Title triggers the validation inside the set block even when creating a new object, whereas _title = title would bypass validation.
+
+
+CHEAT SHEET
+
+public
+- Meaning: Accessible from any class in the project
+- If removed/changed: Defaults to private inside a class, hiding members from Program.cs
+
+private
+- Meaning: Accessible ONLY inside the same class
+- If removed/changed: Making fields public exposes data to invalid changes
+
+{ get; set; }
+- Meaning: Auto-property allowing both reading and writing
+- If removed/changed: Without get/set, it is a raw field with no validation support
+
+{ get; private set; }
+- Meaning: Publicly readable, privately modifiable
+- If removed/changed: Removing private lets any outside code overwrite the value
+
+value
+- Meaning: Built-in keyword holding the assigned input inside set
+- If removed/changed: Renaming it causes a compile-time error ("does not exist in current context")
+
+string.IsNullOrWhiteSpace(value)
+- Meaning: Checks if text is null, "", or only spaces
+- If removed/changed: Empty or blank-space titles would be accepted`
