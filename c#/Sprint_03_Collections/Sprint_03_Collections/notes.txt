@@ -1,0 +1,47 @@
+﻿TOPIC 3: COLLECTIONS (LIST<T> & DICTIONARY<TKEY, TVALUE>)
+
+KEY IDEAS
+- List<T>: A resizable list of items of type T (e.g., List<TaskItem>). Uses .Count (not .Length), .Add(), .Remove(), .RemoveAt(index), and foreach loops.
+- Dictionary<TKey, TValue>: Stores unique key-value pairs for instant lookup without looping (e.g., Dictionary<int, TaskItem> maps Task Id -> TaskItem object).
+- using System.Collections.Generic;: The namespace required at the top of the file to use List<T> and Dictionary<TKey, TValue>.
+
+
+EXAM Q&A
+
+Q: What is the difference between List<T>.Count and an array's .Length?
+A: Arrays use .Length (fixed size), whereas List<T> and Dictionary use .Count (number of items currently stored).
+
+Q: What happens if you access taskLookup[999] when key 999 does not exist in the Dictionary?
+A: C# crashes at runtime with a KeyNotFoundException.
+
+Q: How do you safely look up a key in a Dictionary without crashing if it is missing?
+A: Use taskLookup.TryGetValue(key, out TaskItem result) or check taskLookup.ContainsKey(key) first.
+
+Q: What happens if you call taskLookup.Add(101, newTask) when key 101 is already in the Dictionary?
+A: Runtime crash with ArgumentException ("An item with the same key has already been added"). Dictionary keys must be unique.
+
+Q: Why can you NOT add or remove items from a List<T> inside a foreach loop?
+A: Modifying a collection while iterating over it with foreach throws an InvalidOperationException at runtime.
+
+
+CHEAT SHEET
+
+using System.Collections.Generic;
+- Meaning: Imports List<T> and Dictionary<TKey, TValue>
+- If removed/changed: Compile-time error ("The type or namespace name 'List<>' could not be found")
+
+.Add(item) / .Add(key, value)
+- Meaning: Appends to List or inserts key-value pair into Dictionary
+- If removed/changed: Duplicate keys in Dictionary.Add crash at runtime
+
+.Count
+- Meaning: Number of elements currently in List or Dictionary
+- If removed/changed: Writing .Length on a List fails to compile
+
+TryGetValue(key, out var item)
+- Meaning: Returns true and fills item if key exists; returns false safely if missing
+- If removed/changed: Direct indexing dict[key] crashes on missing keys
+
+foreach (TaskItem t in taskList)
+- Meaning: Cleanly loops through every object in a collection
+- If removed/changed: Cannot call taskList.Remove(t) inside this loop
