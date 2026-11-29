@@ -1,0 +1,47 @@
+﻿TOPIC 4: INHERITANCE & POLYMORPHISM
+
+KEY IDEAS
+- Inheritance (:): Child class reuses properties and methods of a parent class (e.g., public class UrgentTask : TaskItem). C# supports single class inheritance only.
+- : base(...): Calls the parent class constructor from the child class constructor to initialize inherited properties.
+- Polymorphism (virtual + override): Allows a List<TaskItem> to store both TaskItem and UrgentTask objects and automatically run each object's own Print() method at runtime.
+
+
+EXAM Q&A
+
+Q: How is C# method overriding different from Java?
+A: In Java, methods are virtual by default. In C#, methods are non-virtual by default—you MUST mark the parent method "virtual" and the child method "override" for runtime polymorphism to work.
+
+Q: What happens if you remove ": base(id, title)" from the UrgentTask constructor?
+A: Compile-time error ("There is no argument given that corresponds to the required parameter 'id' of 'TaskItem.TaskItem(int, string)'") because TaskItem has no empty default constructor.
+
+Q: What happens if you write "public void Print()" in UrgentTask without "override" (or use "new")?
+A: Method hiding occurs instead of polymorphism. When looped as a TaskItem in List<TaskItem>, it runs the parent's TaskItem.Print() instead of UrgentTask.Print().
+
+Q: Can a C# class inherit from two parent classes (e.g., class UrgentTask : TaskItem, Printable)?
+A: No. C# allows inheriting from only ONE base class, though a class can implement multiple interfaces.
+
+Q: What access modifier lets a child class access a parent field while keeping it hidden from Program.cs?
+A: protected.
+
+
+CHEAT SHEET
+
+: ParentClass
+- Meaning: Inherits fields, properties, and methods from ParentClass
+- If removed/changed: Child loses inherited members and cannot be stored in List<ParentClass>
+
+: base(args)
+- Meaning: Runs the parent constructor first
+- If removed/changed: Fails to compile if parent lacks a parameterless constructor
+
+virtual
+- Meaning: Marks a parent method as overridable by child classes
+- If removed/changed: Writing override in the child causes a compile-time error
+
+override
+- Meaning: Replaces a virtual/abstract parent method in the child class
+- If removed/changed: Breaks runtime polymorphism when accessed through a parent reference
+
+protected
+- Meaning: Accessible inside the parent class and any child classes, hidden from outside code
+- If removed/changed: private hides it from child classes; public exposes it everywhere
