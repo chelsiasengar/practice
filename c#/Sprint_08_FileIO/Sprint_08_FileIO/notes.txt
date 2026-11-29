@@ -1,0 +1,47 @@
+﻿TOPIC 8: FILE I/O & JSON SERIALIZATION
+
+KEY IDEAS
+- System.IO: Namespace providing File.WriteAllText(), File.ReadAllText(), File.Exists(), StreamWriter, and StreamReader.
+- using Statement: Automatically calls .Dispose() to close file handles as soon as the block finishes, even if an exception is thrown.
+- System.Text.Json (JsonSerializer): Converts C# objects to JSON strings (Serialize) and JSON strings back to C# objects (Deserialize<T>).
+
+
+EXAM Q&A
+
+Q: What happens if you call File.ReadAllText("missing.txt") without checking File.Exists("missing.txt") first?
+A: Runtime crash with FileNotFoundException.
+
+Q: Why does a "using (StreamWriter sw = new StreamWriter(path))" block matter in C#?
+A: File streams hold unmanaged OS file locks. The "using" block guarantees Dispose()/Close() runs automatically even if an error occurs inside the block.
+
+Q: What is the difference between File.WriteAllText(path, text) and File.AppendAllText(path, text)?
+A: WriteAllText overwrites the entire file if it already exists (or creates a new one); AppendAllText adds new text to the end without erasing existing content.
+
+Q: Why might a property come back null or 0 after JsonSerializer.Deserialize<TaskItem>(json)?
+A: System.Text.Json only serializes/deserializes public properties with public setters (or [JsonInclude] / matching constructor parameters). Private fields are ignored by default.
+
+Q: What is the difference between Serialize and Deserialize?
+A: JsonSerializer.Serialize(obj) converts a C# object into a JSON string; JsonSerializer.Deserialize<T>(json) parses a JSON string back into a C# object of type T.
+
+
+CHEAT SHEET
+
+using System.IO;
+- Meaning: Imports File, StreamWriter, StreamReader, and Path classes
+- If removed/changed: Compile-time error ("The name 'File' does not exist in the current context")
+
+File.Exists(path)
+- Meaning: Returns true if the file exists on disk, preventing FileNotFoundException
+- If removed/changed: Reading a non-existent file throws FileNotFoundException
+
+using (StreamWriter writer = new StreamWriter(path))
+- Meaning: Opens a text stream and guarantees it closes/flushes when exiting the block
+- If removed/changed: Leaving streams unclosed can lock the file or lose buffered data
+
+JsonSerializer.Serialize(obj)
+- Meaning: Converts a C# object or List<T> into a JSON string
+- If removed/changed: Cannot persist structured object graphs as JSON
+
+JsonSerializer.Deserialize<T>(json)
+- Meaning: Reconstructs a C# object or List<T> from a JSON string
+- If removed/changed: Missing <T> type argument fails to compile
