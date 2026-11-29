@@ -1,0 +1,43 @@
+﻿TOPIC 5: ABSTRACTION & INTERFACES
+
+KEY IDEAS
+- Abstract Class (abstract): An incomplete base class that cannot be instantiated with new. Can contain both normal implemented methods/fields and abstract methods (which have no body and must be overridden in child classes).
+- Interface (interface IName): A pure contract of method/property signatures (conventionally named starting with I). A class can implement multiple interfaces separated by commas.
+- override Rule: Use "override" when implementing an abstract class method; do NOT use "override" when implementing an interface method.
+
+
+EXAM Q&A
+
+Q: What happens if you try to write BaseTask t = new BaseTask(1, "Study"); when BaseTask is abstract?
+A: Compile-time error: "Cannot create an instance of the abstract type or interface 'BaseTask'."
+
+Q: What happens if a non-abstract child class inherits from BaseTask but forgets to implement GetCategory()?
+A: Compile-time error: "'WorkTask' does not implement inherited abstract member 'BaseTask.GetCategory()'."
+
+Q: What is the key difference between an abstract class and an interface in C#?
+A: A class can inherit from only ONE abstract class (which can hold fields, constructors, and shared method bodies), whereas a class can implement MULTIPLE interfaces.
+
+Q: Do you put "public" or "override" on methods inside an interface or when implementing an interface?
+A: Inside the interface, members are public by default (no access modifier needed). In the implementing class, the method must be marked "public", without "override".
+
+Q: When should you choose an interface over an abstract class?
+A: Use an interface when unrelated classes need to share a capability (e.g., IRemindable, IComparable, IDisposable); use an abstract class when closely related classes share state (fields/constructors) and base logic.
+
+
+CHEAT SHEET
+
+abstract class
+- Meaning: Base class that cannot be instantiated directly
+- If removed/changed: You cannot declare abstract methods inside a non-abstract class
+
+abstract method (public abstract void Run();)
+- Meaning: Method signature with no body that forces child classes to implement it
+- If removed/changed: Adding a curly-brace body {} to an abstract method fails to compile
+
+interface IName
+- Meaning: Contract defining required public methods/properties without instance fields
+- If removed/changed: Attempting multiple class inheritance (class A : B, C) fails to compile
+
+: BaseTask, IRemindable
+- Meaning: Inherits from one base class and implements one or more interfaces
+- If removed/changed: Base class must always be listed FIRST before any interfaces
