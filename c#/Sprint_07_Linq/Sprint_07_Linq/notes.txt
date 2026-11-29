@@ -1,0 +1,47 @@
+﻿TOPIC 7: LINQ & LAMBDA EXPRESSIONS
+
+KEY IDEAS
+- using System.Linq;: Required namespace to unlock LINQ extension methods (.Where, .Select, .OrderBy, .FirstOrDefault, .Count, .Any).
+- Lambda Expression (t => t.Priority == 1): An inline anonymous function where t is each item in the collection and the right side is the condition or projection.
+- Deferred Execution: Methods like .Where() and .Select() build a query pipeline that runs when iterated (foreach) or materialized with .ToList().
+
+
+EXAM Q&A
+
+Q: What is the difference between .First() and .FirstOrDefault()?
+A: .First() throws an InvalidOperationException if no matching element exists; .FirstOrDefault() safely returns the default value (null for objects, 0 for int) when nothing matches.
+
+Q: What does .Select(t => t.Title) return compared to .Where(t => !t.IsDone)?
+A: .Where() filters items and keeps the original type (IEnumerable<TaskItem>), while .Select() transforms each item into a new type (IEnumerable<string>).
+
+Q: Does .OrderBy(t => t.Priority) modify the original List<TaskItem> in place?
+A: No. LINQ methods do not mutate the source list; they return a new sorted sequence. (List.Sort() mutates in place.)
+
+Q: What is the difference between .Any(t => t.IsDone) and .All(t => t.IsDone)?
+A: .Any() returns true if AT LEAST ONE item satisfies the condition; .All() returns true only if EVERY item satisfies the condition.
+
+Q: Why is .ToList() often called at the end of a LINQ chain?
+A: To immediately execute the query and store the results in a concrete List<T> rather than re-running the query every time it is iterated.
+
+
+CHEAT SHEET
+
+using System.Linq;
+- Meaning: Imports LINQ extension methods for collections
+- If removed/changed: Compile-time error ("'List<TaskItem>' does not contain a definition for 'Where'")
+
+.Where(x => condition)
+- Meaning: Filters elements where the boolean condition is true
+- If removed/changed: All elements remain unfiltered
+
+.Select(x => projection)
+- Meaning: Maps/transforms each element into a selected property or new object
+- If removed/changed: Keeps full TaskItem objects instead of projected values
+
+.FirstOrDefault(x => condition)
+- Meaning: Returns the first matching element, or null if none match
+- If removed/changed: Using .First() crashes with InvalidOperationException when no match exists
+
+.OrderBy(x => key) / .OrderByDescending(x => key)
+- Meaning: Sorts sequence ascending or descending by the given key
+- If removed/changed: Original insertion order is preserved
