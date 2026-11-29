@@ -1,0 +1,47 @@
+TOPIC 6: EXCEPTION HANDLING (TRY / CATCH / FINALLY & CUSTOM EXCEPTIONS)
+
+KEY IDEAS
+- try / catch / finally: try wraps risky code; catch handles specific runtime errors; finally always runs whether an exception occurred or not.
+- Catch Ordering: Most specific exception types (e.g., FormatException) must appear BEFORE general types (Exception).
+- Custom Exceptions: Created by inheriting from System.Exception and passing the error message to : base(message).
+
+
+EXAM Q&A
+
+Q: What happens if you put catch (Exception ex) above catch (FormatException ex)?
+A: Compile-time error ("A previous catch clause already catches all exceptions of this or of a super type ('Exception')").
+
+Q: Does the finally block execute if a return statement runs inside try or catch?
+A: Yes. The finally block runs before control leaves the method (unless the process crashes fatally).
+
+Q: What is the difference between "throw;" and "throw ex;" inside a catch block?
+A: "throw;" rethrows the original exception while preserving its original stack trace; "throw ex;" overwrites the stack trace so it looks like the error started at the catch block.
+
+Q: What is the difference between int.Parse("abc") and int.TryParse("abc", out int result)?
+A: int.Parse throws a FormatException on invalid input; int.TryParse returns false without throwing an exception.
+
+Q: How do you define a custom exception class in C#?
+A: Inherit from Exception (public class InvalidTaskException : Exception) and forward the message to the base constructor (: base(message)).
+
+
+CHEAT SHEET
+
+try { ... }
+- Meaning: Block containing code that might throw a runtime exception
+- If removed/changed: Unhandled exceptions crash the entire application
+
+catch (SpecificException ex)
+- Meaning: Catches and handles a specific error type
+- If removed/changed: Placing general Exception above specific ones fails to compile
+
+finally { ... }
+- Meaning: Cleanup block that runs whether an exception was thrown or not
+- If removed/changed: Cleanup code after a catch block could be skipped if an exception isn't caught or if return is hit
+
+throw new CustomException("msg");
+- Meaning: Manually triggers an exception object when a business rule fails
+- If removed/changed: Invalid data continues silently instead of halting invalid state
+
+throw;
+- Meaning: Rethrows the caught exception with its original stack trace intact
+- If removed/changed: Using "throw ex;" resets the stack trace
